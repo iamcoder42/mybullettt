@@ -1,0 +1,647 @@
+/* --- GLOBAL STİLLER & DEĞİŞKENLER (BEYAZ TEMA) --- */
+:root {
+    --bg-main: #ffffff; /* Temiz beyaz ana arka plan */
+    --bg-panel: #f4f6f8; /* Kartlar ve bölümler için çok açık gri */
+    --text-main: #2c3e50; /* Koyu lacivert/gri ana metin (Siyah yerine daha profesyonel) */
+    --text-muted: #6c7a89; /* Alt metinler için yumuşak gri */
+    --primary-green: #00c853; /* Logodaki canlı yeşil */
+    --metallic-gray: #bdc3c7; /* Kenarlıklar ve detaylar için metalik gri */
+    --wa-green: #25d366; /* Orijinal WhatsApp yeşili */
+    --transition: all 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+    scroll-padding-top: 65px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h2 {
+    font-size: 36px;
+    text-align: center;
+    color: var(--text-main);
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.green-highlight {
+    color: var(--primary-green);
+}
+
+/* --- BUTON STİLLERİ --- */
+.whatsapp-btn, .details-btn, .cta-btn {
+    padding: 12px 24px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-block;
+    text-align: center;
+    border: none;
+}
+
+.whatsapp-btn {
+    background-color: var(--wa-green);
+    color: white;
+}
+
+.whatsapp-btn:hover {
+    background-color: #1ebe57;
+    transform: translateY(-2px);
+}
+
+.details-btn {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 2px solid var(--metallic-gray);
+}
+
+.details-btn:hover {
+    background-color: var(--bg-panel);
+    border-color: var(--text-main);
+}
+
+/* --- ÜST MENÜ (HEADER) --- */
+header {
+    background-color: rgba(255, 255, 255, 0.98);
+    padding: 15px 50px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eaeaea;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.main-logo {
+    height: 50px;
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--text-main);
+    letter-spacing: 1px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-main);
+    margin-left: 25px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+nav a:hover {
+    color: var(--primary-green);
+}
+
+/* --- ANA SAYFA (HERO) METİN NETLEŞTİRME --- */
+.hero {
+    height: 100vh;
+    /* ARKA PLAN RESMİ AYNI KALDI, HİÇ BOZMADIK */
+    background: linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.65)), url('nisangah.jpeg') center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+    /* Metinlerin üzerine binaen hafif bir karanlık panel atıyoruz ki yazılar 'jilet' gibi olsun */
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.1);
+}
+
+.hero-content {
+    max-width: 800px;
+    z-index: 10; /* Metinler panelin üzerinde olsun */
+}
+
+/* --- ANA SAYFA (HERO) METİN NETLEŞTİRME & HARF HATASI DÜZELTMESİ --- */
+
+/* ... .hero stili aynı kalabilir ... */
+
+/* ANA SLOGAN METNİ BELİRGİNLEŞTİRME VE DÜZELTME */
+.glow-text {
+    font-size: 64px;
+    color: #000; /* Ana metin rengi siyah */
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    
+    /* GÖLGE DÜZELTMESİ STEP 1: Bütün başlığın gölgesini biraz daha hafif ve 'keskin' yapıyoruz */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    
+    /* Kritik: Başlığın tepesinden veya altından gölgelerin kesilmemesi için dikey boşluk veriyoruz */
+    padding: 10px 0;
+    line-height: 1.1; /* Harflerin birbirine sığması için */
+    z-index: 10;
+}
+
+/* YEŞİL VURGU KELİMESİ (İSABET) İÇİN HARF HATASI DÜZELTMESİ */
+.green-highlight {
+    color: var(--primary-green); /* Yeşil renk logodan geliyor */
+    
+    /* GÖLGE DÜZELTMESİ STEP 2 (MUCİZE KOD): 
+       Tarayıcıyı 'İ' harfini doğru çizmeye zorlamak için 
+       AYNI KESKİN SİYAH GÖLGEYİ yeşil harflere DE AÇIKÇA uyguluyoruz. */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    /* ------------------------------------------- */
+}
+
+/* ... ALT METİN (.hero p) aynı kalabilir ... */
+
+/* ALT METİN BELİRGİNLEŞTİRME */
+.hero p {
+    font-size: 20px;
+    color: #1a1a1a; /* RENK ÇOK KOYU GRİ/SİYAH YAPILDI */
+    margin-bottom: 40px;
+    /* Hafif gölge eklendi */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+    /* ------------------------------------------- */
+}
+
+/* ...diğer stiller... */
+
+.cta-btn {
+    background-color: white;
+    color: var(--primary-green);
+    border: 3px solid var(--primary-green); /* Kenarlığı kalınlaştırdık */
+    font-size: 18px;
+    text-transform: uppercase;
+    font-weight: 800; /* Yazıyı kalınlaştırdık */
+}
+
+.cta-btn:hover {
+    background-color: var(--primary-green);
+    color: white;
+}
+
+/* --- HAKKIMIZDA --- */
+.about {
+    padding: 100px 0;
+    background-color: var(--bg-panel);
+}
+
+.about-grid {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-text h3 {
+    color: var(--text-main);
+    margin-bottom: 15px;
+}
+
+.about-stats {
+    display: flex;
+    gap: 20px;
+}
+
+.stat-card {
+    background: white;
+    /* Üst-alt 30px, sağ-sol 15px iç boşluk vererek yazıyı rahatlatıyoruz */
+    padding: 30px 15px; 
+    border-radius: 8px;
+    border: 1px solid #eaeaea;
+    /* Sabit genişlik yerine, içeriğe göre esneyebilen minimum genişlik veriyoruz */
+    min-width: 160px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    /* Kutunun içindeki her şeyi dikey ve yatay eksende kusursuz ortalayan sihirli kodlar: */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.stat-card h3 {
+    color: var(--primary-green);
+    font-size: 32px;
+}
+
+/* --- ÜRÜNLERİMİZ --- */
+.products {
+    padding: 100px 0;
+    background-color: var(--bg-main);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 60px;
+    margin-top: -30px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #eaeaea;
+    text-align: center;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-green);
+    box-shadow: 0 10px 25px rgba(0, 200, 83, 0.1);
+}
+
+.product-img {
+    max-width: 100%;
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.product-card h3 {
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.product-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+    height: 40px;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* --- İLETİŞİM --- */
+.contact {
+    padding: 100px 0;
+    background-color: var(--bg-panel);
+}
+
+.contact-grid {
+    display: flex;
+    gap: 50px;
+}
+
+.contact-info p {
+    margin-bottom: 10px;
+    color: var(--text-muted);
+}
+
+.contact-map {
+    flex-grow: 1;
+}
+
+.map-placeholder {
+    height: 200px;
+    background-color: #e9ecef;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-muted);
+    border-radius: 8px;
+}
+
+/* --- FOOTER --- */
+footer {
+    padding: 30px;
+    background-color: var(--text-main);
+    text-align: center;
+    color: white;
+    font-size: 14px;
+}
+
+/* --- SABİT WHATSAPP (SAĞ ALT) --- */
+.floating-whatsapp {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--wa-green);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 999;
+    transition: var(--transition);
+}
+
+.floating-whatsapp:hover {
+    transform: scale(1.1);
+}
+
+.floating-whatsapp img {
+    width: 35px;
+    height: 35px;
+}
+
+/* --- *** ÜRÜN DETAY MODALI (GİZLİ PANEL) STİLLERİ *** --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Arka planı biraz daha koyulaştırdık ki beyaz kutu öne çıksın */
+    overflow: hidden; /* Dış ekran kaymasını engelle */
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 900px;
+    position: relative;
+    border: 2px solid var(--primary-green);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    /* SİHİRLİ KODLAR: Kutu ekranı aşmasın, aşarsa kendi içinde kaydırılsın */
+    max-height: 85vh; 
+    overflow-y: auto; 
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    color: var(--metallic-gray);
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10; /* Çarpı işareti resimlerin altında kalmasın */
+}
+
+.close-modal:hover {
+    color: var(--text-main);
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+#modal-main-img {
+    width: 100%;
+    max-height: 300px; /* Resmin dikeyde çok uzamasını engeller */
+    height: auto;
+    object-fit: contain; /* Resmi kesmeden kutuya sığdırır */
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+.modal-thumbnails {
+    display: flex;
+    gap: 10px;
+    /* SİHİRLİ KOD: Küçük resimler ekrana sığmazsa alt satıra geçer */
+    flex-wrap: wrap; 
+    justify-content: center;
+}
+
+.modal-thumbnails img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border: 2px solid transparent;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.modal-thumbnails img:hover, .modal-thumbnails img.active {
+    border-color: var(--primary-green);
+    transform: scale(1.05); /* Tıklanacak resim hafif büyüsün */
+}
+
+/* ... Kalan .modal-details kısımları aynı kalabilir ... */
+
+.modal-details h2 {
+    text-align: left;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+#modal-description {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+#modal-specs {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+#modal-specs li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eaeaea;
+    color: var(--text-main);
+}
+/* --- MOBİL UYUM (SADECE TELEFONLAR İÇİN) --- */
+@media (max-width: 768px) {
+    /* 1. Hamburger Üst Bar (Header) Düzenlemesi */
+    header {
+        padding: 5px 20px;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 2px solid var(--primary-green); /* Yeşil bant */
+        background-color: white; /* Barın arka planını garantile */
+    }
+
+    .header-container {
+        display: flex;
+        justify-content: space-between; /* Sol: Logo, Sağ: Burger */
+        align-items: center;
+        width: 100%;
+    }
+
+    /* Bilgisayar Menüsünü Gizle */
+    .desktop-nav {
+        display: none;
+    }
+
+    /* Logo Düzenlemesi - Artık barın içinde ortalı değil, solda duracak */
+    .logo-container {
+        text-align: left;
+        width: auto;
+    }
+    /* Logo bağlantısının altının çizilmesini engeller ve hizalamayı korur */
+.logo-link {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+    .main-logo {
+        height: 30px; /* Mobilde barın içinde ince durması için küçültüldü */
+    }
+
+    /* ------------------------------------------- */
+
+/* ------------------------------------------- */
+    /* 2. Hamburger Simge Tasarımı (Piksel Hatası Giderildi) */
+    .burger-menu {
+        display: block;
+        width: 32px;
+        height: 24px; /* Piksel çakışmasını önlemek için orantı düzeltildi */
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        z-index: 1001; /* Menü açıldığında bile butonun tıklanabilir kalmasını sağlar */
+    }
+
+    /* Hamburger Çizgileri */
+    .burger-menu span {
+        display: block;
+        position: absolute;
+        height: 3px;
+        width: 100%;
+        background: var(--text-main);
+        border-radius: 3px;
+        left: 0;
+        transition: .3s ease-in-out;
+        pointer-events: none; /* SİHİRLİ KOD: Tıklamaların çizgilere takılmadan direkt butona gitmesini sağlar */
+    }
+
+    /* Çizgileri matematiksel olarak kusursuz hizalıyoruz */
+    .burger-menu span:nth-child(1) { top: 0; }
+    .burger-menu span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+    .burger-menu span:nth-child(3) { bottom: 0; }
+
+    /* Hamburger Açık (Çarpı) Hali */
+    .burger-menu.open span:nth-child(1) { top: 50%; transform: translateY(-50%) rotate(135deg); }
+    .burger-menu.open span:nth-child(2) { opacity: 0; transform: translateY(-50%) translateX(-20px); }
+    .burger-menu.open span:nth-child(3) { bottom: 50%; transform: translateY(50%) rotate(-135deg); }
+
+    /* ------------------------------------------- */
+    
+    /* Menü Açılma Garantisi (Eğer yoksa bunu da ekle) */
+    .mobile-menu-container.open {
+        display: flex !important; /* Tarayıcının bu açılma komutunu ezmesini kesinlikle engelleriz */
+    }
+    /* ------------------------------------------- */
+
+    /* 3. Mobil Menü Listesi Tasarımı (Full Page Overlay) */
+    .mobile-menu-container {
+        position: fixed;
+        top: 60px; /* Header barının hemen altından başlasın */
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 60px); /* Kalan tam ekranı kaplasın */
+        background-color: rgba(255, 255, 255, 0.98); /* Aydınlık, hafif şeffaf */
+        z-index: 999;
+        display: none; /* Başlangıçta gizli */
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: var(--transition);
+        border-top: 1px solid var(--metallic-gray);
+    }
+
+    .mobile-menu-container.open {
+        display: flex; /* JS ile açıldığında göster */
+    }
+
+    .mobile-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 30px; /* Linklerin arası açık olsun (touch-friendly) */
+        text-align: center;
+    }
+
+    .mobile-nav a {
+        text-decoration: none;
+        color: var(--text-main);
+        font-size: 22px; /* Yazıları büyük ve okunabilir kıl */
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .mobile-nav a:hover {
+        color: var(--primary-green);
+    }
+
+    /* ------------------------------------------- */
+
+    /* Diğer Mobil Düzeltmeler (Aynı Kalabilir) */
+    .glow-text { font-size: 40px; }
+    .hero p { font-size: 16px; }
+    .about-grid, .contact-grid { flex-direction: column; text-align: center; }
+}
+
+
+
+
+
+
+
+
+/* --- YUKARI ÇIK BUTONU STİLLERİ (SABİT SAĞ ALT) --- */
+.scroll-to-top {
+    position: fixed;
+    bottom: 100px; /* Sabit WhatsApp'ın 100px yukarısında duracak */
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: rgba(0, 200, 83, 0.8); /* Yeşil ama hafif şeffaf */
+    color: white;
+    border-radius: 50%;
+    display: none; /* Başlangıçta gizli (JS ile görünecek) */
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 998; /* WhatsApp logosunun (999) hemen arkasında */
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.scroll-to-top:hover {
+    background-color: var(--primary-green);
+    transform: scale(1.1);
+}
+
+.scroll-to-top.show {
+    display: flex; /* JS ile açıldığında göster */
+}
